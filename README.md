@@ -88,8 +88,11 @@ never changed.
 
 - Tested on Windows 11 with one NVIDIA card only. Linux and other GPUs are untested; without `nvidia-smi` the GPU memory
   budget cannot be kept.
-- Run with Strata's terminal bundle 0.1.72, control part 0.1.78 and engine 0.1.77. For 0.1.96, which comes with Strata 0.2.44, the source was
-  read and still has everything the tuner relies on, but it was **not run**.
+- The nights above ran on Strata's terminal bundle 0.1.72, control part 0.1.78 and engine 0.1.77. Bundle 0.1.96, which comes
+  with Strata 0.2.44, was only started three times for a few questions, with the same engine 0.1.77: settings, memory budget,
+  log reading and stopping worked. The newer Qwen4 engine 0.1.94 was **not run**.
+- Bundle 0.1.96 replaces the model's standard `expert-profile-40x256.bin` with a newer one at the first start, so speeds from
+  before and after that are not comparable. Set `STRATA_QWEN4_STRP_PROFILE=0` before starting to keep the old file.
 - Strata's own tuning (`--tune quick`) was not part of the nights above. You can add it as a competitor in the config.
 - The 32 questions are Japanese sales-tax quotations. They catch broken settings, not every loss of quality.
 
