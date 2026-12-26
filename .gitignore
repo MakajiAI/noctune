@@ -1,0 +1,9 @@
+configs/local/
+runs/
+__pycache__/
+*.pyc
+.pytest_cache/
+.superpowers/
+.pytest_tmp/
+*.egg-info/
+.venv/

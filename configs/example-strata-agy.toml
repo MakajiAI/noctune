@@ -1,0 +1,96 @@
+# Strata (github.com/Niko1221/Strata) with Qwen4-35B-A3B, and an AI head: Gemini through the agy command (Antigravity).
+# It uses your agy plan's quota, about one or two short calls per trial. No API key is used.
+# Copy it to configs/local/ and replace every "REPLACE-ME ..." value with your own path.
+# Run from the repository root:  set PYTHONPATH=src  then  python -m autotune run --config ... --out ...
+# (or install it once with  pip install -e . )
+# (Angle brackets are avoided on purpose: cmd.exe reads < and > as redirection.)
+# Tested only on: RTX 4070 Ti 12GB + 64GB DDR4 + Windows 11.
+seed = 1
+
+[machine]
+gpu_reserve_mib = 4608      # GPU memory left to the desktop and other programs; the engine may use the rest (its "budget")
+# gpu_budget_mib = 6144     # or say it directly: tune for 6 GB, e.g. for a smaller GPU or with programs that stay open
+when_short = "ask"          # less free than the budget: "ask" you, "wait" for room, or "continue" with a smaller budget
+ram_min_free_gib = 4.0      # stop a trial if free RAM drops below this
+gpu_temp_max_c = 87
+watch_apps = ["chrome.exe", "Obsidian.exe", "ms-teams.exe", "LINE.exe"]
+wait_for_quiet_min = 10     # with "continue": how long to wait for room first
+# gpu_util_max = 10         # wait while other programs use the GPU more than this (percent); `night --when-idle` sets it to 10
+
+[head]
+kind = "command"
+argv = ["agy", "-p", "{prompt}", "--agent", "settings-head", "--settings", "deny.json", "--disable-slash-commands",
+        "--model", "gemini-4-hydrogen-medium", "--output-format", "json", "--print-timeout", "4m"]
+reply = "response"          # the key of the answer in the JSON agy prints
+files = "../heads/agy"      # an agent without tools, deny rules, and a hook that refuses every tool call
+timeout_min = 5
+tools_off = true            # checked on 2026-12-21 for this exact call; check again after changing argv or a big agy update
+
+[engine]
+kind = "strata"
+port = 8080
+
+[engine.options]
+strata_cmd = "REPLACE-ME path to strata.cmd"
+data_dir = "REPLACE-ME STRATA_DATA_DIR"
+components_dir = "REPLACE-ME STRATA_COMPONENTS_DIR"
+family = "qwen4-35b-a3b"
+model = "GSQ-RCO-IQ3_XXS"
+feed = "REPLACE-ME an empty folder, so Strata does not auto-update during a run"
+ja_head_path = "REPLACE-ME path to output-head-ja.gguf"
+model_path = "REPLACE-ME folder of the model files"
+process_names = ["strata.exe"]   # the engine itself; a running one means "do not start"
+# vram_reserve_mib = 960    # what your Strata keeps free by itself (see "reserved" in its log); needed to hold the budget
+
+[space.mtp]
+kind = "bool"
+help = "MTP draft layer: guesses a few tokens ahead and the model checks them. Off means guessing from repeated text only."
+
+[space.context]
+kind = "choice"
+values = ["64k", "128k"]
+help = "Context length. A longer one reserves more GPU memory, which leaves less room for model parts."
+
+[space.ja_head]
+kind = "bool"
+help = "Use an output head tuned for Japanese. It changes the answers a little and how often guesses are accepted."
+
+[space.kv]                  # conversation memory format; int8 is Strata's default
+kind = "choice"
+values = ["int8", "q4_0", "k8v4"]
+help = "Number format of the conversation memory (KV cache). Smaller formats (q4_0, k8v4) free GPU memory but are less exact."
+
+# Not here on purpose: set.spec (tokens guessed per round). With MTP on, Strata 0.1.78 replaces it with
+# its own number for the card, so every value would run the same.
+
+[space."set.vram-reserve-mib"]
+kind = "choice"
+values = [256, 512, 960, 1280]   # 960 is what Strata picks by itself on Windows with a 12 GB card
+help = "GPU memory (MiB) kept free; 960 is the engine's own choice. Less puts more model parts on the GPU, but Windows may then move GPU memory to slow RAM."
+
+[space."set.prefill"]
+kind = "choice"
+values = [2048, 4096]
+help = "Prompt tokens read per step. Bigger reads long prompts faster but its buffers take GPU memory from model parts."
+
+[floors]
+context = "64k"             # Hermes refuses contexts under 64k
+
+[baseline]
+mtp = true
+context = "64k"
+ja_head = true
+kv = "int8"
+"set.vram-reserve-mib" = 960
+"set.prefill" = 4096
+
+[budget]
+max_trials = 8
+max_hours = 2.5
+trial_timeout_min = 20
+ready_timeout_min = 10
+
+[quality]
+# Paths are relative to THIS file. After copying it to configs/local/, use
+# "../../questions/mitsumori-hard32.json" instead.
+questions = "../questions/mitsumori-hard32.json"

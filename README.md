@@ -1,0 +1,119 @@
+# llm-autotune
+
+[日本語](README.ja.md)
+
+Finds faster settings for a local LLM engine while you sleep, and checks that the answers stay right.
+
+It starts the engine with one set of settings, asks it the same 32 questions, measures tokens per second, stops it, and
+tries the next set. At the end it measures the best candidate against your current settings again and says "faster",
+"slower" or "no difference".
+
+**Status: early (v0.1).** One engine is supported ([Strata](https://github.com/Niko1221/Strata)), and it was only run on
+one PC. The screen messages and the reports are in Japanese for now.
+
+## What it did on one PC
+
+RTX 4070 Ti (12 GB), 64 GB DDR4, Windows 11, Qwen4-35B-A3B (GSQ-RCO IQ3_XXS) on Strata, engine 0.1.77, with a 9 GB GPU
+memory budget. Two nights in a row on 2026-12-26, 1 h 38 min and 1 h 48 min of measuring:
+
+| Night | Started from | Best candidate | Final check, tok/s | Right answers, all runs | Verdict |
+|---|---|---|---|---|---|
+| 1 | kv `int8`, reserve 960 MiB | kv `k8v4`, reserve 256 MiB | 116.1 → 129.4 (+11.4%) | 96/96 (baseline 192/192) | faster |
+| 2 | the winner of night 1 | kv `q4_0`, reserve 256 MiB, prefill 2048 | 127.8 → 129.4 (+1.3%) | 96/96 (baseline 191/192) | no difference |
+
+Most of the gain came from the smaller GPU memory reserve. That is one PC, one model and two nights: expect other numbers
+on yours. Desktop programs were closed; with them open, a small reserve may turn out slower.
+
+## Why not just try settings by hand
+
+- **Speed alone misleads.** A setting that breaks the answers is thrown out.
+- **The PC itself changes pace.** Once, the same settings went from 123 to 173 tok/s in the middle of a run. So the
+  baseline is measured again every four trials, and each trial is compared with the baseline of its own time.
+- **One fast run may be luck.** The winner is measured again in the order baseline, candidate, candidate, baseline.
+  "Faster" needs every candidate run to beat every baseline run, by more than the baseline runs differ among themselves.
+- **GPU memory is kept to a budget**, so all trials of a night have the same room.
+- **Nights build on each other.** `night` starts from the last confirmed winner and hands on earlier results.
+
+## Who picks the next settings
+
+- **Nobody (default):** random untried settings, with a fixed seed. No AI, no network.
+- **An AI you already have:** any command that takes a prompt and prints JSON. An example for Gemini through Antigravity's
+  `agy` is included. The AI only proposes. The tuner checks every proposal against the allowed range, and the AI sees
+  settings and scores, never the questions. If it fails, the random picker takes over.
+
+Whether an AI picks better than chance is **not settled yet**. The one comparison so far was spoiled by a change of pace.
+
+If you use an AI command that can act on your PC by itself, call it with its tools switched off, as in the example.
+
+## Try it without an engine
+
+Needs Python 3.11 or newer.
+
+```
+pip install -e .
+python -m autotune run --config configs/example-fake.toml --out runs/demo
+```
+
+This uses a built-in fake engine. Read `runs/demo/report.md` afterwards.
+
+## Use it with Strata
+
+1. Install Strata and the model yourself, and start it once by hand. The tuner refuses to start anything that would
+   download a model or an engine.
+2. Copy `configs/example-strata.toml` (no AI) or `configs/example-strata-agy.toml` (AI) to `configs/local/`, and replace
+   every `REPLACE-ME`. In the copy, `questions` becomes `../../questions/mitsumori-hard32.json`, and in the AI example
+   `files` becomes `../../heads/agy`.
+3. Stop your own Strata. Strata's stop command stops every running Strata, so the tuner will not begin while one runs.
+4. Start a night:
+
+```
+python -m autotune night --config configs/local/my.toml --home runs/nights
+```
+
+Add `--when-idle` to wait until nothing has used the GPU for 10 minutes. The same command again starts the next night, or
+goes on with one that was cut off.
+
+| Command | What it does |
+|---|---|
+| `run` | one night in a folder of its own |
+| `night` | one night that builds on the earlier ones in `--home` |
+| `report` | writes `report.md` again from the results |
+| `answer` | answers a waiting run: `wait`, `continue` (smaller budget) or `quit` |
+| `compare` | puts two runs side by side, such as AI and no AI |
+
+The results are in `report.md`, and the command line of the best settings in `best.txt`. Your engine's own configuration is
+never changed.
+
+## Limits
+
+- Tested on Windows 11 with one NVIDIA card only. Linux and other GPUs are untested; without `nvidia-smi` the GPU memory
+  budget cannot be kept.
+- Run with Strata's terminal bundle 0.1.72, control part 0.1.78 and engine 0.1.77. For 0.1.96, which comes with Strata 0.2.44, the source was
+  read and still has everything the tuner relies on, but it was **not run**.
+- Strata's own tuning (`--tune quick`) was not part of the nights above. You can add it as a competitor in the config.
+- The 32 questions are Japanese sales-tax quotations. They catch broken settings, not every loss of quality.
+
+## Tests
+
+```
+pip install -e .[test]
+python -m pytest
+```
+
+They use the fake engine and need no GPU. Run one after another they can take more than ten minutes.
+
+## Credits
+
+- [Strata](https://github.com/Niko1221/Strata) by Niko1221 (MIT): the engine being tuned. This is an independent project, and
+  no Strata code is included.
+- [Qwen4-35B-A3B](https://huggingface.co/Qwen) by the Qwen team, in the
+  [GSQ-RCO quantization](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) by ISTA-DASLab.
+- The Japanese output head measured above comes from mattyatea's
+  [Qwen4-35B-A3B-UD-IQ4_XS-JA-NoZhLeak-GGUF](https://huggingface.co/mattyatea/Qwen4-35B-A3B-UD-IQ4_XS-JA-NoZhLeak-GGUF).
+- The questions and the way verdicts are read come from my earlier study,
+  [quantized-judge-j](https://github.com/MakajiAI/quantized-judge-j) (MIT).
+- The code was written with Claude Code (Anthropic).
+
+## License
+
+[MIT](LICENSE)

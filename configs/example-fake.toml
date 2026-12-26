@@ -1,0 +1,38 @@
+# Example config for the built-in fake engine (used by tests and for a quick dry run).
+# The fake engine's speed and correctness depend only on the settings below.
+seed = 1
+
+[machine]
+gpu_reserve_mib = 1000000   # fake engine: never treat the GPU as busy
+ram_min_free_gib = 0.0
+gpu_temp_max_c = 200
+watch_apps = []
+wait_for_quiet_min = 0
+
+[engine]
+kind = "fake"
+port = 18431
+
+[space.speed]
+kind = "int"
+low = 10
+high = 50
+step = 10
+
+[space.broken]
+kind = "bool"
+
+[floors]
+
+[baseline]
+speed = 20
+broken = false
+
+[budget]
+max_trials = 8
+max_hours = 1
+trial_timeout_min = 2
+ready_timeout_min = 0.5
+
+[quality]
+questions = "../tests/fixtures/questions4.json"

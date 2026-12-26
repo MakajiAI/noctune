@@ -1,0 +1,1 @@
+{"permissions": {"deny": ["command(*)", "write_file(*)", "read_file(*)", "read_url(*)", "search_web(*)", "mcp(*)"]}}
