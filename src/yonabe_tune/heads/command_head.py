@@ -88,7 +88,7 @@ class CommandHead:
         by_arg = any("{prompt}" in a for a in self.argv)
         code, out, err = None, "", ""
         started = time.monotonic()
-        with tempfile.TemporaryDirectory(prefix="autotune-head-", ignore_cleanup_errors=True) as folder:
+        with tempfile.TemporaryDirectory(prefix="yonabe-tune-head-", ignore_cleanup_errors=True) as folder:
             if self.cfg.files is not None:
                 shutil.copytree(self.cfg.files, folder, dirs_exist_ok=True)
             argv = [a.replace("{workdir}", folder).replace("{prompt}", prompt) for a in self.argv]

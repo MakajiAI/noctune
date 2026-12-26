@@ -5,10 +5,10 @@ from pathlib import Path
 
 import pytest
 
-from autotune.config import ConfigError, MachineCfg, load_config
-from autotune.engines.strata import StrataEngine
-from autotune.probe import Watchdog
-from autotune.quality import QuestionResult, summarize
+from yonabe_tune.config import ConfigError, MachineCfg, load_config
+from yonabe_tune.engines.strata import StrataEngine
+from yonabe_tune.probe import Watchdog
+from yonabe_tune.quality import QuestionResult, summarize
 
 from conftest import NO_SUCH_PROCESS, fake_strata_cmd, free_port
 

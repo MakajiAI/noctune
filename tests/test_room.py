@@ -3,9 +3,9 @@ import dataclasses
 
 import pytest
 
-from autotune import probe, room
-from autotune.config import ConfigError, load_config
-from autotune.engines.base import EngineBusy
+from yonabe_tune import probe, room
+from yonabe_tune.config import ConfigError, load_config
+from yonabe_tune.engines.base import EngineBusy
 
 from conftest import fake_strata_cmd, free_port
 from test_applied_settings import ASKED, STARTED, sets

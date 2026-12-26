@@ -6,12 +6,12 @@ from pathlib import Path
 import psutil
 import pytest
 
-from autotune import client
-from autotune.config import load_config
-from autotune.engines import make_engine
-from autotune.heads import RandomHead
-from autotune.ledger import Ledger
-from autotune.runner import run
+from yonabe_tune import client
+from yonabe_tune.config import load_config
+from yonabe_tune.engines import make_engine
+from yonabe_tune.heads import RandomHead
+from yonabe_tune.ledger import Ledger
+from yonabe_tune.runner import run
 
 from conftest import FIXTURE_QUESTIONS, ROOT, free_port, wait_port
 
@@ -72,7 +72,7 @@ def fake_servers_alive() -> int:
     n = 0
     for p in psutil.process_iter(["cmdline"]):
         cmd = " ".join(p.info.get("cmdline") or [])
-        if "autotune.fake_server" in cmd and str(FIXTURE_QUESTIONS) in cmd:
+        if "yonabe_tune.fake_server" in cmd and str(FIXTURE_QUESTIONS) in cmd:
             n += 1
     return n
 
@@ -97,7 +97,7 @@ def test_broken_setting_never_wins(tmp_path):
 def test_refuses_when_engine_already_running(tmp_path):
     port = free_port()
     cfg = write_cfg(tmp_path, port=port)
-    other = subprocess.Popen([sys.executable, "-m", "autotune.fake_server", "--port", str(port),
+    other = subprocess.Popen([sys.executable, "-m", "yonabe_tune.fake_server", "--port", str(port),
                               "--questions", str(FIXTURE_QUESTIONS)],
                              env={**__import__("os").environ, "PYTHONPATH": str(ROOT / "src")})
     try:

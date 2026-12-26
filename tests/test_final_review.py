@@ -6,13 +6,13 @@ import time
 import psutil
 import pytest
 
-import autotune.engines.strata as strata_mod
-from autotune import probe, text
-from autotune.config import ConfigError
-from autotune.confirm import judge_rows
-from autotune.engines.base import EngineBusy, EngineRefused
-from autotune.ledger import Ledger
-from autotune.report import summary_from_records, write_report
+import yonabe_tune.engines.strata as strata_mod
+from yonabe_tune import probe, text
+from yonabe_tune.config import ConfigError
+from yonabe_tune.confirm import judge_rows
+from yonabe_tune.engines.base import EngineBusy, EngineRefused
+from yonabe_tune.ledger import Ledger
+from yonabe_tune.report import summary_from_records, write_report
 
 from conftest import fake_strata_cmd, free_port
 from test_fixes_5_8 import strata_engine

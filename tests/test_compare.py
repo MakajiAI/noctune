@@ -3,9 +3,9 @@ import json
 
 import pytest
 
-from autotune import cli, text
-from autotune.compare import compare_text, progress
-from autotune.ledger import Ledger
+from yonabe_tune import cli, text
+from yonabe_tune.compare import compare_text, progress
+from yonabe_tune.ledger import Ledger
 
 
 def base(tps, n, correct=4):

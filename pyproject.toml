@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "llm-autotune"
+name = "yonabe-tune"
 version = "0.1.0"
 description = "Auto-tune local LLM engine settings for speed, with a correctness gate"
 readme = "README.md"

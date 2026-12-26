@@ -3,11 +3,11 @@ import dataclasses
 
 import pytest
 
-from autotune import probe, text
-from autotune.engines import strata
-from autotune.ledger import Ledger, tried_keys
-from autotune.report import summary_from_records, write_report
-from autotune.room import crowded_out
+from yonabe_tune import probe, text
+from yonabe_tune.engines import strata
+from yonabe_tune.ledger import Ledger, tried_keys
+from yonabe_tune.report import summary_from_records, write_report
+from yonabe_tune.room import crowded_out
 
 from conftest import fake_strata_cmd, free_port
 from test_fixes_5_8 import strata_engine

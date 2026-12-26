@@ -3,11 +3,11 @@ import dataclasses
 
 import pytest
 
-from autotune import room, text
-from autotune.engines.base import EngineBusy
-from autotune.heads import RandomHead
-from autotune.ledger import Ledger
-from autotune.runner import EXIT_OK, EXIT_STOPPED, run
+from yonabe_tune import room, text
+from yonabe_tune.engines.base import EngineBusy
+from yonabe_tune.heads import RandomHead
+from yonabe_tune.ledger import Ledger
+from yonabe_tune.runner import EXIT_OK, EXIT_STOPPED, run
 
 from test_minors_9_11 import Sim
 from test_runner import FINE, write_cfg

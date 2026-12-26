@@ -7,10 +7,10 @@ from pathlib import Path
 import psutil
 import pytest
 
-from autotune.config import ConfigError, HeadCfg
-from autotune.heads import RandomHead
-from autotune.heads.command_head import CommandHead, head_name
-from autotune.space import build_space
+from yonabe_tune.config import ConfigError, HeadCfg
+from yonabe_tune.heads import RandomHead
+from yonabe_tune.heads.command_head import CommandHead, head_name
+from yonabe_tune.space import build_space
 
 SPACE = build_space({"speed": {"kind": "int", "low": 1, "high": 9}}, {})
 LEFT = {"trials": 5, "seconds": 3600}

@@ -1,6 +1,6 @@
 import pytest
 
-from autotune.confirm import ABBA_ORDER, final_baseline, judge, judge_rows, passes, pick_best, quality_floor, right_enough
+from yonabe_tune.confirm import ABBA_ORDER, final_baseline, judge, judge_rows, passes, pick_best, quality_floor, right_enough
 
 
 def rec(trial, tps, correct, phase="search", status="ok"):

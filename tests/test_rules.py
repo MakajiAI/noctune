@@ -1,6 +1,6 @@
-from autotune.config import BudgetCfg
-from autotune.rules import check_proposal, search_may_continue
-from autotune.space import build_space, key
+from yonabe_tune.config import BudgetCfg
+from yonabe_tune.rules import check_proposal, search_may_continue
+from yonabe_tune.space import build_space, key
 
 SP = build_space({"speed": {"kind": "int", "low": 10, "high": 50, "step": 10}}, {})
 BUDGET = BudgetCfg(max_trials=8, max_hours=1, trial_timeout_min=2, ready_timeout_min=0.5)

@@ -5,11 +5,11 @@ import sys
 
 import pytest
 
-from autotune import cli, client, text
-from autotune.config import ConfigError
-from autotune.ledger import Ledger
-from autotune.quality import QuestionResult, build_messages, load_questions, summarize
-from autotune.report import summary_from_records
+from yonabe_tune import cli, client, text
+from yonabe_tune.config import ConfigError
+from yonabe_tune.ledger import Ledger
+from yonabe_tune.quality import QuestionResult, build_messages, load_questions, summarize
+from yonabe_tune.report import summary_from_records
 
 from conftest import FIXTURE_QUESTIONS, free_port
 from test_fixes_5_8 import strata_engine

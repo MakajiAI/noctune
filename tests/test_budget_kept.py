@@ -3,9 +3,9 @@ card is nearly full (measured 2026-12-23: 11.0 GB "free" with 9.9 GB really free
 really took is measured, and a launch that took too much is repeated with a larger reserve."""
 import pytest
 
-from autotune import probe
-from autotune.engines import strata
-from autotune.engines.strata import DEFAULT_RESERVE_MIB, RESERVE
+from yonabe_tune import probe
+from yonabe_tune.engines import strata
+from yonabe_tune.engines.strata import DEFAULT_RESERVE_MIB, RESERVE
 
 from conftest import fake_strata_cmd, free_port
 from test_applied_settings import ASKED

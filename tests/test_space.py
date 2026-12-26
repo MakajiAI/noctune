@@ -1,7 +1,7 @@
 import pytest
 
-from autotune.config import ConfigError
-from autotune.space import all_points, build_space, key, sample, validate
+from yonabe_tune.config import ConfigError
+from yonabe_tune.space import all_points, build_space, key, sample, validate
 
 SPEED = {"speed": {"kind": "int", "low": 10, "high": 50, "step": 10},
          "broken": {"kind": "bool"}}

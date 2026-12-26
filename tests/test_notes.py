@@ -4,13 +4,13 @@ import sys
 
 import pytest
 
-from autotune.carry import Night
-from autotune.config import HeadCfg
-from autotune.heads import RandomHead
-from autotune.heads.command_head import CommandHead
-from autotune.heads.prompt import (MAX_NOTES_CHARS, MAX_PAST_CHARS, MAX_PROMPT_CHARS, build_notes_prompt, build_prompt,
+from yonabe_tune.carry import Night
+from yonabe_tune.config import HeadCfg
+from yonabe_tune.heads import RandomHead
+from yonabe_tune.heads.command_head import CommandHead
+from yonabe_tune.heads.prompt import (MAX_NOTES_CHARS, MAX_PAST_CHARS, MAX_PROMPT_CHARS, build_notes_prompt, build_prompt,
                                    parse_notes, past_text)
-from autotune.space import build_space, key
+from yonabe_tune.space import build_space, key
 
 SPACE = build_space({"speed": {"kind": "int", "low": 1, "high": 9, "help": "how fast"}}, {})
 LEFT = {"trials": 5, "seconds": 3600}

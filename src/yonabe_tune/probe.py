@@ -98,7 +98,7 @@ class Watchdog:
     def start(self, count_time: bool = True) -> None:
         if count_time:
             self.count_time()
-        self._thread = threading.Thread(target=self._loop, name="autotune-watchdog", daemon=True)
+        self._thread = threading.Thread(target=self._loop, name="yonabe-tune-watchdog", daemon=True)
         self._thread.start()
 
     def stop(self) -> None:

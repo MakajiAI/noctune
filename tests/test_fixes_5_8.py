@@ -7,13 +7,13 @@ from pathlib import Path
 
 import pytest
 
-import autotune.engines.strata as strata_mod
-from autotune import client
-from autotune.config import MachineCfg, load_config
-from autotune.engines import make_engine
-from autotune.engines.base import EngineBusy
-from autotune.engines.strata import StrataEngine
-from autotune.probe import Watchdog
+import yonabe_tune.engines.strata as strata_mod
+from yonabe_tune import client
+from yonabe_tune.config import MachineCfg, load_config
+from yonabe_tune.engines import make_engine
+from yonabe_tune.engines.base import EngineBusy
+from yonabe_tune.engines.strata import StrataEngine
+from yonabe_tune.probe import Watchdog
 
 from conftest import NO_SUCH_PROCESS, fake_strata_cmd, free_port
 

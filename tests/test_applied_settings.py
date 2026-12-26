@@ -5,9 +5,9 @@ before), so a "baseline" ran with q4_0 instead of int8 and nobody noticed.
 """
 import pytest
 
-from autotune import text
-from autotune.ledger import Ledger
-from autotune.report import summary_from_records, write_report
+from yonabe_tune import text
+from yonabe_tune.ledger import Ledger
+from yonabe_tune.report import summary_from_records, write_report
 
 from conftest import fake_strata_cmd, free_port
 from test_minors_9_11 import Sim

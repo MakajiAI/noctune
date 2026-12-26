@@ -3,10 +3,10 @@ import json
 
 import pytest
 
-from autotune import carry
-from autotune.confirm import candidate_id
-from autotune.ledger import Ledger
-from autotune.space import key
+from yonabe_tune import carry
+from yonabe_tune.confirm import candidate_id
+from yonabe_tune.ledger import Ledger
+from yonabe_tune.space import key
 
 SETUP = {"engine": {"kind": "sim"}, "space": {"speed": {}}, "floors": {}, "questions_sha256": "q", "engine_info": {"v": 1},
          "baseline": {"speed": 50}, "competitors": [], "seed": 1, "gpu_budget_mib": 8000}

@@ -35,7 +35,7 @@ def fake_engine():
 
     def start(settings: dict) -> str:
         port = free_port()
-        p = subprocess.Popen([sys.executable, "-m", "autotune.fake_server", "--port", str(port),
+        p = subprocess.Popen([sys.executable, "-m", "yonabe_tune.fake_server", "--port", str(port),
                               "--settings", json.dumps(settings), "--questions", str(FIXTURE_QUESTIONS)],
                              env={**__import__("os").environ, "PYTHONPATH": str(ROOT / "src")})
         procs.append(p)
@@ -51,7 +51,7 @@ def fake_engine():
 
 NOTHING_TO_DOWNLOAD = '{"plan": {"download": {"gb": 0, "engine_missing": false, "engine_usable": true}}}'
 # The owner may be using the real Strata while the tests run: look for a name nobody has.
-NO_SUCH_PROCESS = ["autotune-test-engine.exe"]
+NO_SUCH_PROCESS = ["yonabe-tune-test-engine.exe"]
 
 
 def fake_strata_cmd(folder, plan_line: str = NOTHING_TO_DOWNLOAD, launch: str = "exit /b 0",
@@ -71,7 +71,7 @@ def fake_strata_cmd(folder, plan_line: str = NOTHING_TO_DOWNLOAD, launch: str = 
 @pytest.fixture(autouse=True)
 def toasts(monkeypatch):
     """The notifications a test caused, instead of showing them on the owner's screen."""
-    from autotune import notify
+    from yonabe_tune import notify
     shown = []
     monkeypatch.setattr(notify, "toast", lambda title, body: shown.append((title, body)))
     return shown
@@ -80,4 +80,4 @@ def toasts(monkeypatch):
 @pytest.fixture(autouse=True)
 def no_settling(monkeypatch):
     """No real pause before a budget miss is believed."""
-    monkeypatch.setattr("autotune.engines.strata.SETTLE_S", 0)
+    monkeypatch.setattr("yonabe_tune.engines.strata.SETTLE_S", 0)

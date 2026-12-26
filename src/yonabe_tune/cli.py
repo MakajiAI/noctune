@@ -77,7 +77,7 @@ def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(errors="replace")  # a "?" on the screen must not end an overnight run
-    ap = argparse.ArgumentParser(prog="autotune", description=text.CLI_ABOUT)
+    ap = argparse.ArgumentParser(prog="python -m yonabe_tune", description=text.CLI_ABOUT)
     sub = ap.add_subparsers(dest="command", required=True)
     r = sub.add_parser("run", help=text.CLI_RUN)
     r.add_argument("--config", required=True)

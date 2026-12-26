@@ -1,6 +1,8 @@
-# llm-autotune
+# yonabe-tune
 
 [日本語](README.ja.md)
+
+*Yonabe* (夜なべ) is Japanese for working through the night.
 
 Finds faster settings for a local LLM engine while you sleep, and checks that the answers stay right.
 
@@ -34,6 +36,28 @@ on yours. Desktop programs were closed; with them open, a small reserve may turn
 - **GPU memory is kept to a budget**, so all trials of a night have the same room.
 - **Nights build on each other.** `night` starts from the last confirmed winner and hands on earlier results.
 
+## Strata's own tuner, and similar tools
+
+**Strata has a good tuner of its own** (`strata tune auto`). It measures candidates in turns with your settings, keeps only
+gains above the noise, and takes about 20 minutes. Try it first. The difference, as read in the source of bundle 0.1.96:
+
+| | Strata's tuner | yonabe-tune |
+|---|---|---|
+| Settings it picks by itself | only those that leave the answers identical | also some that may change the answers |
+| How it protects the answers | leaves such settings out unless you allow them | asks 32 questions and compares with your settings |
+| Number format of the conversation memory (`kv`) | never picked automatically | tried |
+| Smaller GPU memory reserve | not among its candidates | tried |
+
+The two have **not been measured against each other yet**, so this says nothing about which one ends up faster.
+
+Other projects do parts of this for other engines. From their readmes on 2026-12-26 (none of them was run here):
+
+- [nri99/llama-autotune](https://github.com/nri99/llama-autotune): llama.cpp, at night while the PC is idle.
+- [tonbistudio/llamacpp-autotune](https://github.com/tonbistudio/llamacpp-autotune): llama.cpp, an AI agent runs the loop, with
+  a noise rule and a perplexity check.
+- [oktay-du/llm-autotune-bot](https://github.com/oktay-du/llm-autotune-bot): llama.cpp, with short correctness probes.
+- [modelsphere/llm-autotune](https://github.com/modelsphere/llm-autotune): vLLM and SGLang on servers, overnight.
+
 ## Who picks the next settings
 
 - **Nobody (default):** random untried settings, with a fixed seed. No AI, no network.
@@ -51,7 +75,7 @@ Needs Python 3.11 or newer.
 
 ```
 pip install -e .
-python -m autotune run --config configs/example-fake.toml --out runs/demo
+python -m yonabe_tune run --config configs/example-fake.toml --out runs/demo
 ```
 
 This uses a built-in fake engine. Read `runs/demo/report.md` afterwards.
@@ -67,7 +91,7 @@ This uses a built-in fake engine. Read `runs/demo/report.md` afterwards.
 4. Start a night:
 
 ```
-python -m autotune night --config configs/local/my.toml --home runs/nights
+python -m yonabe_tune night --config configs/local/my.toml --home runs/nights
 ```
 
 Add `--when-idle` to wait until nothing has used the GPU for 10 minutes. The same command again starts the next night, or

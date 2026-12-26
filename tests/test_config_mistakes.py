@@ -1,9 +1,9 @@
 """A slip in the config must be reported before the night starts, never ignored."""
 import pytest
 
-from autotune import cli
-from autotune.config import ConfigError, load_config
-from autotune.engines import make_engine
+from yonabe_tune import cli
+from yonabe_tune.config import ConfigError, load_config
+from yonabe_tune.engines import make_engine
 
 from conftest import ROOT
 from test_runner import write_cfg

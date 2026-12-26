@@ -4,8 +4,8 @@ import sys
 
 import pytest
 
-from autotune import cli, notify, text
-from autotune.room import Question
+from yonabe_tune import cli, notify, text
+from yonabe_tune.room import Question
 
 
 @pytest.fixture
@@ -80,7 +80,7 @@ def test_the_message_is_data_not_code(monkeypatch):
     monkeypatch.setattr(notify.subprocess, "Popen", lambda argv, **k: seen.update(argv=argv, env=k["env"]))
     nasty = "</text>'; calc.exe; $(calc)"
     notify.toast_now(nasty, "b")
-    assert nasty not in " ".join(seen["argv"]) and seen["env"]["AUTOTUNE_TITLE"] == nasty
+    assert nasty not in " ".join(seen["argv"]) and seen["env"]["YONABE_TUNE_TITLE"] == nasty
 
 
 @pytest.mark.parametrize("error", [OSError("no powershell"), ValueError("embedded null")])

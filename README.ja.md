@@ -1,6 +1,8 @@
-# llm-autotune
+# yonabe-tune
 
 [English](README.md)
+
+「夜なべ」して設定を探すので、この名前にしました。
 
 寝ている間に、ローカル LLM のエンジンの速い設定を探します。答えの正しさが落ちていないかも確かめます。
 
@@ -33,6 +35,28 @@ RTX 4070 Ti（12GB）、メモリ 64GB（DDR4）、Windows 11、Strata（エン�
 - **GPU メモリの枠を守ります。** 一晩の試行は、全部同じ枠で測ります。
 - **晩ごとに積み上げます。** `night` は、前の晩に確かめた設定から始め、過去の結果も引き継ぎます。
 
+## Strata 自身の調整や、似たツールとの違い
+
+**Strata には、よくできた調整機能（`strata tune auto`）が入っています。** 今の設定と候補を交互に測り、誤差より大きい差だけを採り、
+約20分で終わります。まずはそちらを試してください。違いは次のとおりです（端末用の部品 0.1.96 のソースを読んで確かめました）。
+
+| | Strata の調整 | yonabe-tune |
+|---|---|---|
+| 自動で選ぶ設定 | 答えが変わらないものだけ | 答えが変わりうるものも一部試す |
+| 答えの守り方 | 変わりうる設定は、許可されない限り使わない | 32問を解かせ、今の設定と比べる |
+| 会話の記憶（`kv`）の形式 | 自動では選ばない | 試す |
+| 予備の GPU メモリを減らす | 候補に入っていない | 試す |
+
+**2つを測って比べたことは、まだありません。** どちらが速い設定を見つけるかは分かっていません。
+
+ほかのエンジン向けには、似たことをするものがあります。2026年12月26日に説明書を読んだもので、動かしてはいません。
+
+- [nri99/llama-autotune](https://github.com/nri99/llama-autotune)：llama.cpp 用。夜、PC が空いているときに測ります。
+- [tonbistudio/llamacpp-autotune](https://github.com/tonbistudio/llamacpp-autotune)：llama.cpp 用。AI に回させます。誤差の決まりと、
+  perplexity による質の検査があります。
+- [oktay-du/llm-autotune-bot](https://github.com/oktay-du/llm-autotune-bot)：llama.cpp 用。短い正しさの検査があります。
+- [modelsphere/llm-autotune](https://github.com/modelsphere/llm-autotune)：サーバーの vLLM と SGLang 用。夜に測ります。
+
 ## 次に試す設定を選ぶのは誰か
 
 - **AI なし（はじめの設定）**：まだ試していない設定を、決まった種で無作為に選びます。AI も通信も使いません。
@@ -50,7 +74,7 @@ Python 3.11 以上が必要です。
 
 ```
 pip install -e .
-python -m autotune run --config configs/example-fake.toml --out runs/demo
+python -m yonabe_tune run --config configs/example-fake.toml --out runs/demo
 ```
 
 中に入っている「にせのエンジン」で動きます。終わったら `runs/demo/report.md` を読んでください。
@@ -65,7 +89,7 @@ python -m autotune run --config configs/example-fake.toml --out runs/demo
 4. 一晩分を始めます。
 
 ```
-python -m autotune night --config configs/local/my.toml --home runs/nights
+python -m yonabe_tune night --config configs/local/my.toml --home runs/nights
 ```
 
 `--when-idle` を付けると、GPU が10分間使われなくなるまで待ってから始めます。同じ命令をもう一度実行すると、次の晩が始まります。

@@ -58,7 +58,7 @@ def _typed_key() -> str | None:
 
 
 class Question:
-    """One open question to the owner, answered by a key or by `autotune answer` in another window."""
+    """One open question to the owner, answered by a key or by `yonabe_tune answer` in another window."""
 
     def __init__(self, out_dir: Path, keys: Callable[[], str | None] = _typed_key):
         self.out_dir = Path(out_dir)
