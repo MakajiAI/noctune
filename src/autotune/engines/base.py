@@ -35,6 +35,13 @@ class Engine(Protocol):
         """
         ...
 
+    def placed(self) -> tuple[int, int] | None:
+        """How many parts of the model this launch planned to put on the GPU, and how many it did.
+
+        Asked once it is ready. None if the adapter cannot tell.
+        """
+        ...
+
     def info(self) -> dict: ...
 
     def run_info(self) -> dict:

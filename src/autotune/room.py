@@ -13,6 +13,8 @@ from typing import Callable
 
 from .config import MachineCfg
 
+CROWDED = 2 / 3  # 127 undisturbed starts placed 75 to 100 percent of the planned parts, three disturbed ones 0, 9 and 60
+SAME_PLACED = 0.10
 MARGIN_MIB = 512  # other programs' use moves all the time; with 256 a night on a busy PC stopped again soon
 STEP_MIB = 256
 
@@ -105,3 +107,17 @@ def send_answer(out_dir: Path, word: str) -> tuple[str, ...] | None:
         part.write_text(word, encoding="utf-8")
         part.replace(Path(out_dir) / ANSWER_FILE)  # never seen half-written
     return offered
+
+
+def crowded_out(parts: tuple[int, int] | None, seen: list[int]) -> bool:
+    """Did another program take GPU memory while the engine started?
+
+    parts: how many parts of the model the engine planned to put on the GPU, and how many it did.
+    seen: what was placed at the crowded starts of the same settings just before. The same number
+    again is no accident: these settings get no more on this PC, so they are measured like that.
+    """
+    if parts is None or not parts[0]:
+        return False
+    planned, placed = parts
+    again = bool(seen) and abs(placed - seen[-1]) <= SAME_PLACED * max(placed, seen[-1])
+    return placed < CROWDED * planned and not again

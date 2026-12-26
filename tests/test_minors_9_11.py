@@ -34,6 +34,7 @@ class Sim:
     def already_running(self): return False
     def wait_ready(self, timeout_s): return "sim"
     def not_applied(self, settings, overrides): return []
+    def placed(self): return None
     def info(self): return {}
     def run_info(self): return {}
     def request_extra(self): return {}

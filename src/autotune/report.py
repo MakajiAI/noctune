@@ -280,6 +280,9 @@ def write_report(out_dir: Path, summary: dict, records: list[dict], engine_name:
     over = sum((r.get("gpu_taken_mib") or 0) > (r.get("gpu_budget_mib") or float("inf")) for r in records)
     if over:
         notes.append(f"- {text.OVER_BUDGET.format(n=over)}")
+    crowded = sum(len(r.get("crowded_starts") or []) for r in records)
+    if crowded:
+        notes.append(f"- {text.CROWDED_STARTS.format(n=crowded)}")
     missing = sum(r.get("no_token_counts", 0) or 0 for r in records)
     if missing:
         notes.append(f"- {text.NO_TOKEN_COUNTS.format(n=missing)}")

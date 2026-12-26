@@ -26,8 +26,12 @@ STOP_TIMEOUT_S = 60
 PLAN_TIMEOUT_S = 120
 BUDGET_SLACK_MIB = 256  # other programs' use moves this much between two readings anyway
 BUDGET_LAUNCHES = 3
+SETTLE_LOOKS = 2  # looks again before a miss is believed: other programs take memory for a moment
+SETTLE_S = 5.0
 LAUNCHER_EXIT_S = 2  # how long the launcher may take to end by itself after --stop
 _SLOTS = re.compile(rb"expert cache (\d+) slots")
+_PLANNED = re.compile(rb"expert cache auto: [^\r\n]*-> (\d+) slots")
+_SHRUNK = b"shrinking the expert cache"  # with nothing left to place, no line with the number follows
 _STARTED = re.compile(rb"\] \S+ \S+ engine started: ([^\r\n]+)")  # Strata logs the engine's whole command line
 # For these families Strata 0.1.78 ignores --kv when the context and MTP equal those of the installed
 # setup. The same value as an extra setting (--set kv=...) always reaches the engine.
@@ -190,12 +194,21 @@ class StrataEngine:
         above = max(0, free - self.gpu_budget_mib)
         return {RESERVE: self._own_reserve(settings) + above + self._learned.get(self.gpu_budget_mib, 0)}
 
+    def _over_budget(self, settings: dict) -> int | None:
+        free = probe.gpu_free_mib() if self._free_before is not None else None
+        return None if free is None else self._free_before - free - (self.gpu_budget_mib - self._own_reserve(settings))
+
     def _budget_missed_by(self, settings: dict) -> int:
         """How much more (or, after a correction, less) must be kept free. 0: the launch is fine."""
-        free = probe.gpu_free_mib() if self._free_before is not None else None
-        if free is None:
+        over = self._over_budget(settings)
+        for _ in range(SETTLE_LOOKS):
+            if over is None or over <= BUDGET_SLACK_MIB:
+                break
+            time.sleep(SETTLE_S)
+            again = self._over_budget(settings)
+            over = over if again is None else min(over, again)
+        if over is None:
             return 0
-        over = self._free_before - free - (self.gpu_budget_mib - self._own_reserve(settings))
         learned = self._learned.get(self.gpu_budget_mib, 0)
         # using less is a miss only if a correction caused it: a small model needs less anyway
         return over if over > BUDGET_SLACK_MIB else max(over, -learned) if over < -BUDGET_SLACK_MIB else 0
@@ -385,6 +398,19 @@ class StrataEngine:
                 wrong.append(f"{flag}: {want} -> {got}")
         return wrong
 
+    def _slots(self) -> int | None:
+        """The model parts this launch put on the GPU, from the engine log."""
+        logs = self._new_log_text() if self._engine_logs is not None else []
+        found = [n for new in logs for n in _SLOTS.findall(new)]
+        if found:
+            return int(found[-1])  # the last start is the one that serves
+        return 0 if any(_SHRUNK in new for new in logs) else None
+
+    def placed(self) -> tuple[int, int] | None:
+        slots = self._slots()
+        planned = [n for new in self._new_log_text() for n in _PLANNED.findall(new)] if slots is not None else []
+        return (int(planned[-1]), slots) if planned else None
+
     def run_info(self) -> dict:
         """The engine version (from our launch log) and this launch's expert-cache slots
         (from what the engine log gained since start())."""
@@ -394,9 +420,9 @@ class StrataEngine:
         version = _ENGINE_VERSION.search(self._log_path.read_text(encoding="utf-8", errors="replace"))
         if version:
             info["engine_version"] = version.group(1)
-        found = [n for new in self._new_log_text() for n in _SLOTS.findall(new)]
-        if found:
-            info["gpu_slots"] = int(found[-1])  # the last start is the one that served
+        slots = self._slots()
+        if slots is not None:
+            info["gpu_slots"] = slots
         return info
 
     def request_extra(self) -> dict:

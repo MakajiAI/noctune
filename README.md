@@ -91,8 +91,9 @@ never changed.
 - The nights above ran on Strata's terminal bundle 0.1.72, control part 0.1.78 and engine 0.1.77. Bundle 0.1.96, which comes
   with Strata 0.2.44, was only started a few times for one or two questions each, with engine 0.1.77 and with the newer Qwen4
   engine 0.1.94. The tuner needed no change. No full night was run on either.
-- If another program takes GPU memory just while the engine starts, the engine can end up with no model parts on the GPU. That
-  trial is then slow, and the report does not say why yet.
+- If another program takes GPU memory just while the engine starts, few or no model parts may fit on the GPU. The tuner then
+  starts the engine again, up to three times, and does not measure the bad start. A program that takes GPU memory later, while
+  the questions are answered, is only noticed when the baseline is measured again.
 - Bundle 0.1.96 replaces the model's standard `expert-profile-40x256.bin` with a newer one at the first start, so speeds from
   before and after that are not comparable. Set `STRATA_QWEN4_STRP_PROFILE=0` before starting to keep the old file.
 - Strata's own tuning (`--tune quick`) was not part of the nights above. You can add it as a competitor in the config.

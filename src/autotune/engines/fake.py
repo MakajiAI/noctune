@@ -71,6 +71,9 @@ class FakeEngine:
     def not_applied(self, settings: dict, overrides: dict[str, str]) -> list[str] | None:
         return []
 
+    def placed(self) -> tuple[int, int] | None:
+        return None
+
     def info(self) -> dict:
         return {"kind": "fake", "port": self.cfg.port}
 

@@ -75,3 +75,9 @@ def toasts(monkeypatch):
     shown = []
     monkeypatch.setattr(notify, "toast", lambda title, body: shown.append((title, body)))
     return shown
+
+
+@pytest.fixture(autouse=True)
+def no_settling(monkeypatch):
+    """No real pause before a budget miss is believed."""
+    monkeypatch.setattr("autotune.engines.strata.SETTLE_S", 0)

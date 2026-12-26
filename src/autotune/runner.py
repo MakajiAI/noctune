@@ -21,16 +21,18 @@ from .confirm import (ABBA_ORDER, baseline_runs, candidate_id, candidate_runs, j
 from .engines.base import Engine, EngineBusy, EngineRefused
 from .heads import head_name
 from .heads.base import Head
-from .ledger import Ledger, closed_keys, of_budget
+from .ledger import NOT_TRIED, Ledger, closed_keys, of_budget
 from .pace import BASE_PHASES, CHECK_EVERY, candidates_since_check, shifts, unsure
 from .quality import load_questions, summarize
 from .report import WAITS_FILE
-from .room import Question, default_budget, smaller_budget
+from .room import Question, crowded_out, default_budget, smaller_budget
 from .rules import check_proposal, search_may_continue
 from .space import build_space, key
 
 ROOM_POLL_S = 5
 UTIL_LOOKS = 3
+STARTS = 3  # tries to start the engine without another program in the way
+CROWDED_PAUSE_S = 30
 MORE_ROOM_MIB = 1024  # this much more than what was offered is worth asking again
 NOTIFY_AFTER_S = 60  # a short spike is not worth a notification
 IDLE_TIMEOUT_CAP_S = 300  # one silent read longer than this counts as a hung answer
@@ -250,23 +252,38 @@ class _Run:
         results = None
         self.engine.gpu_budget_mib = self.budget
         started = self.clock()
+        crowded: list[int] = []  # model parts on the GPU at the starts another program got in the way of
         try:
-            try:
-                rec["state"], started = self._wait_room(lambda: self.engine.start(settings, overrides, log_path))
-            except (OSError, ConfigError, EngineRefused) as e:
-                rec.update(status="start_failed", error=str(e))
-                return self._save(rec, started)
-            # Loading is when RAM runs out, so the watchdog starts before it.
-            watchdog = probe.Watchdog(self.engine.stop, self.cfg.machine, deadline_s, snap=self.snap)
-            watchdog.start(count_time=False)
-            model = self.engine.wait_ready(budget.ready_timeout_min * 60)
-            if model is None:
+            while True:
+                try:
+                    rec["state"], started = self._wait_room(lambda: self.engine.start(settings, overrides, log_path))
+                except (OSError, ConfigError, EngineRefused) as e:
+                    rec.update(status="start_failed", error=str(e))
+                    return self._save(rec, started)
+                # Loading is when RAM runs out, so the watchdog starts before it.
+                watchdog = probe.Watchdog(self.engine.stop, self.cfg.machine, deadline_s, snap=self.snap)
+                watchdog.start(count_time=False)
+                model = self.engine.wait_ready(budget.ready_timeout_min * 60)
+                if model is None:
+                    watchdog.stop()
+                    if watchdog.tripped:
+                        rec.update(status="aborted", error=watchdog.tripped)
+                    else:
+                        rec.update(status="start_failed", error="engine did not become ready in time")
+                    return self._save(rec, started)
+                parts = self.engine.placed()
+                if not crowded_out(parts, crowded):
+                    break
                 watchdog.stop()
-                if watchdog.tripped:
-                    rec.update(status="aborted", error=watchdog.tripped)
-                else:
-                    rec.update(status="start_failed", error="engine did not become ready in time")
-                return self._save(rec, started)
+                crowded.append(parts[1])
+                rec["crowded_starts"] = crowded
+                why = text.CROWDED_OUT.format(planned=parts[0], placed=parts[1])
+                stopped = self.engine.stop()  # a stop that failed is noted below
+                if not stopped or len(crowded) == STARTS:
+                    rec.update(status="off_conditions", error=why)
+                    return self._save(rec, started)
+                self.say(text.CROWDED_AGAIN.format(why=why))
+                self.sleep(CROWDED_PAUSE_S)
             wrong = self.engine.not_applied(settings, overrides)
             if wrong:  # a speed measured now would be written down under settings that did not run
                 watchdog.stop()
@@ -334,9 +351,10 @@ class _Run:
         return [r for r in self.rows() if r.get("phase") == "search"]
 
     def trials_used(self) -> int:
-        """Search trials that count. Not those measured while the pace of the PC changed."""
+        """Search trials that count. Not those the PC spoiled: its pace changed, or the engine never started undisturbed."""
         rows = self.rows()
-        return sum(r.get("phase") == "search" and not lost for r, lost in zip(rows, unsure(rows)))
+        return sum(r.get("phase") == "search" and not lost and r.get("status") not in NOT_TRIED
+                   for r, lost in zip(rows, unsure(rows)))
 
     def check(self) -> None:
         """Measure the baseline again, to see whether the PC still has the same pace."""
@@ -348,6 +366,8 @@ class _Run:
             self.say(text.PACE_MOVED.format(before=old["tps"], after=new["tps"], n=sum(unsure(after)) - sum(unsure(before))))
 
     def _may_search(self) -> bool:
+        if sum(r.get("status") in NOT_TRIED for r in self._search_rows()) >= self.cfg.budget.max_trials:
+            return False  # the PC is too busy tonight: do not go on asking and starting for hours
         return search_may_continue(self.trials_used(), self.clock() - self.t0, avg_trial_s(self.rows()),
                                    self.cfg.budget)
 
