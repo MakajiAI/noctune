@@ -1,6 +1,6 @@
 # noctune
 
-[English](README.md)
+[English](https://github.com/MakajiAI/noctune/blob/main/README.md)
 
 読みは「ノクチューン」。夜想曲（Nocturne）と調整（Tune）を合わせた名前で、寝ている間に設定を探します。
 
@@ -87,24 +87,26 @@ PC を自分で操作できる AI の命令を使うときは、見本のよう�
 Python 3.11 以上が必要です。
 
 ```
-pip install -e .
+pip install noctune
+noctune init my-noctune
+cd my-noctune
 noctune run --config configs/example-fake.toml --out runs/demo
 ```
 
-中に入っている「にせのエンジン」で動きます。終わったら `runs/demo/report.md` を読んでください。`noctune` という命令が
+`init` は、見本の設定・問題・AI の見本のファイルを新しいフォルダに用意します。測定は、中に入っている「にせのエンジン」で
+動き、1〜2分で終わります。終わったら `runs/demo/report.md` を読んでください。`noctune` という命令が
 見つからないときは、代わりに `python -m noctune` と書きます。
 
 ## Strata で使う
 
 1. Strata とモデルは自分で入れて、一度手で起動しておきます。モデルやエンジンのダウンロードが始まる起動は、このツールが断ります。
-2. `configs/example-strata.toml`（AI なし）か `configs/example-strata-agy.toml`（AI あり）を `configs/local/` に写し、`REPLACE-ME` を
-   全部書き換えます。写したファイルでは、`questions` を `../../questions/mitsumori-hard32.json` に、AI ありの見本では `files` も
-   `../../heads/agy` に変えます。
+2. `noctune init` で作ったフォルダの中で、`configs/example-strata.toml`（AI なし）か `configs/example-strata-agy.toml`（AI あり）を
+   `configs/my.toml` という名前で写し、`REPLACE-ME` を全部書き換えます。
 3. ふだん使いの Strata を止めます。Strata の止める命令は動いている Strata を全部止めるので、1つでも動いていれば始めません。
 4. 一晩分を始めます。
 
 ```
-noctune night --config configs/local/my.toml --home runs/nights
+noctune night --config configs/my.toml --home runs/nights
 ```
 
 `--when-idle` を付けると、GPU が10分間使われなくなるまで待ってから始めます。同じ命令をもう一度実行すると、次の晩が始まります。
@@ -112,6 +114,7 @@ noctune night --config configs/local/my.toml --home runs/nights
 
 | 命令 | すること |
 |---|---|
+| `init` | 見本のファイルを新しいフォルダに用意する |
 | `run` | 1つのフォルダに一晩分を測る |
 | `night` | `--home` の過去の晩を引き継いで一晩分を測る |
 | `report` | 結果の表から `report.md` を作り直す |
@@ -137,6 +140,8 @@ noctune night --config configs/local/my.toml --home runs/nights
 ## テスト
 
 ```
+git clone https://github.com/MakajiAI/noctune
+cd noctune
 pip install -e .[test]
 python -m pytest
 ```
@@ -156,7 +161,7 @@ python -m pytest
 
 ## ライセンス
 
-[MIT](LICENSE)
+[MIT](https://github.com/MakajiAI/noctune/blob/main/LICENSE)
 
 noctune を売ったり、有料のサービスに使ったりするときは、[GitHub の Issues](https://github.com/MakajiAI/noctune/issues) でひとこと
 知らせてもらえるとうれしいです。これはお願いで、ライセンス（MIT）の条件ではありません。

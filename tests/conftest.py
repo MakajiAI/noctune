@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURE_QUESTIONS = ROOT / "tests" / "fixtures" / "questions4.json"
+FIXTURE_QUESTIONS = ROOT / "questions" / "demo4.json"
 
 
 def free_port() -> int:

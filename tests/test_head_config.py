@@ -9,7 +9,7 @@ from noctune.space import build_space
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = (ROOT / "configs" / "example-fake.toml").read_text(encoding="utf-8").replace(
-    "../tests/fixtures/questions4.json", (ROOT / "tests" / "fixtures" / "questions4.json").as_posix())
+    "../questions/demo4.json", (ROOT / "questions" / "demo4.json").as_posix())
 
 
 @pytest.fixture

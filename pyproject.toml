@@ -1,16 +1,31 @@
 [build-system]
-requires = ["setuptools>=68"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
 
 [project]
 name = "noctune"
-version = "0.1.0"
-description = "Auto-tune local LLM engine settings for speed, with a correctness gate"
+version = "0.1.1"
+description = "Finds faster settings for a local LLM engine (Strata) overnight, and checks that the answers stay right"
 readme = "README.md"
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "MakajiAI" }]
 requires-python = ">=3.11"
 dependencies = ["psutil"]
+keywords = ["llm", "local-llm", "autotune", "benchmark", "inference", "strata"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Natural Language :: Japanese",
+    "Operating System :: Microsoft :: Windows :: Windows 11",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: System :: Benchmark",
+]
+
+[project.urls]
+Repository = "https://github.com/MakajiAI/noctune"
+Issues = "https://github.com/MakajiAI/noctune/issues"
 
 [project.scripts]
 noctune = "noctune.cli:main"
@@ -18,8 +33,19 @@ noctune = "noctune.cli:main"
 [project.optional-dependencies]
 test = ["pytest"]
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/configs/example-*.toml", "/questions", "/heads", "/README.md", "/README.ja.md", "/LICENSE"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/noctune"]
+
+# The files `noctune init` hands out. The configs are named one by one, so configs/local never gets in.
+[tool.hatch.build.targets.wheel.force-include]
+"configs/example-fake.toml" = "noctune/starter/configs/example-fake.toml"
+"configs/example-strata.toml" = "noctune/starter/configs/example-strata.toml"
+"configs/example-strata-agy.toml" = "noctune/starter/configs/example-strata-agy.toml"
+"questions" = "noctune/starter/questions"
+"heads" = "noctune/starter/heads"
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

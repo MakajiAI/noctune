@@ -35,4 +35,4 @@ trial_timeout_min = 2
 ready_timeout_min = 0.5
 
 [quality]
-questions = "../tests/fixtures/questions4.json"
+questions = "../questions/demo4.json"

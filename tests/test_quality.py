@@ -54,7 +54,7 @@ def test_j_matches_score_py():
 
 
 def test_messages_match_run_hard():
-    item = load_questions(ROOT / "tests" / "fixtures" / "questions4.json")[0]
+    item = load_questions(ROOT / "questions" / "demo4.json")[0]
     msgs = build_messages(item)
     assert msgs[0] == {"role": "system", "content": RUN_HARD_SYSTEM}
     user = msgs[1]["content"]

@@ -1,4 +1,4 @@
-"""Command line: `run --config PATH --out DIR`, `night --config PATH --home DIR [--when-idle]`,
+"""Command line: `init DIR`, `run --config PATH --out DIR`, `night --config PATH --home DIR [--when-idle]`,
 `answer --out DIR WORD`, `report --out DIR`, `compare --out A --out B`."""
 from __future__ import annotations
 
@@ -14,6 +14,16 @@ from .heads import make_head
 from .nights import finish, make_report, night, write_meta
 from .room import ANSWERS, send_answer
 from .runner import EXIT_ENGINE_RUNNING, EXIT_SETUP_CHANGED, run
+from .starter import write_starter
+
+
+def cmd_init(args) -> int:
+    folder = Path(args.folder).resolve()
+    if not write_starter(folder):
+        print(text.INIT_NOT_EMPTY.format(folder=folder), file=sys.stderr)
+        return 1
+    print(text.INIT_DONE.format(folder=folder))
+    return 0
 
 
 def cmd_run(args) -> int:
@@ -79,6 +89,9 @@ def main(argv: list[str] | None = None) -> int:
             stream.reconfigure(errors="replace")  # a "?" on the screen must not end an overnight run
     ap = argparse.ArgumentParser(prog="noctune", description=text.CLI_ABOUT)
     sub = ap.add_subparsers(dest="command", required=True)
+    i = sub.add_parser("init", help=text.CLI_INIT)
+    i.add_argument("folder")
+    i.set_defaults(func=cmd_init)
     r = sub.add_parser("run", help=text.CLI_RUN)
     r.add_argument("--config", required=True)
     r.add_argument("--out", required=True)

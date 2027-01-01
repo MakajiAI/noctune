@@ -1,6 +1,6 @@
 # noctune
 
-[日本語](README.ja.md)
+[日本語](https://github.com/MakajiAI/noctune/blob/main/README.ja.md)
 
 *Nocturne* + *tune*: it tunes while you sleep.
 
@@ -88,25 +88,27 @@ If you use an AI command that can act on your PC by itself, call it with its too
 Needs Python 3.11 or newer.
 
 ```
-pip install -e .
+pip install noctune
+noctune init my-noctune
+cd my-noctune
 noctune run --config configs/example-fake.toml --out runs/demo
 ```
 
-This uses a built-in fake engine. Read `runs/demo/report.md` afterwards. If the `noctune` command is not found, write
+`init` writes the example configs, the questions and the files for the AI example into a new folder. The run uses a
+built-in fake engine and takes a minute or two. Read `runs/demo/report.md` afterwards. If the `noctune` command is not found, write
 `python -m noctune` instead.
 
 ## Use it with Strata
 
 1. Install Strata and the model yourself, and start it once by hand. The tuner refuses to start anything that would
    download a model or an engine.
-2. Copy `configs/example-strata.toml` (no AI) or `configs/example-strata-agy.toml` (AI) to `configs/local/`, and replace
-   every `REPLACE-ME`. In the copy, `questions` becomes `../../questions/mitsumori-hard32.json`, and in the AI example
-   `files` becomes `../../heads/agy`.
+2. In the folder made by `noctune init`, copy `configs/example-strata.toml` (no AI) or `configs/example-strata-agy.toml`
+   (AI) to `configs/my.toml`, and replace every `REPLACE-ME` in the copy.
 3. Stop your own Strata. Strata's stop command stops every running Strata, so the tuner will not begin while one runs.
 4. Start a night:
 
 ```
-noctune night --config configs/local/my.toml --home runs/nights
+noctune night --config configs/my.toml --home runs/nights
 ```
 
 Add `--when-idle` to wait until nothing has used the GPU for 10 minutes. The same command again starts the next night, or
@@ -114,6 +116,7 @@ goes on with one that was cut off.
 
 | Command | What it does |
 |---|---|
+| `init` | writes the example files into a new folder |
 | `run` | one night in a folder of its own |
 | `night` | one night that builds on the earlier ones in `--home` |
 | `report` | writes `report.md` again from the results |
@@ -141,6 +144,8 @@ never changed.
 ## Tests
 
 ```
+git clone https://github.com/MakajiAI/noctune
+cd noctune
 pip install -e .[test]
 python -m pytest
 ```
@@ -161,7 +166,7 @@ They use the fake engine and need no GPU. Run one after another they can take mo
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/MakajiAI/noctune/blob/main/LICENSE)
 
 If you sell noctune or use it in a paid service, I would be glad to hear about it in a
 [GitHub issue](https://github.com/MakajiAI/noctune/issues). This is a request, not a condition of the license.

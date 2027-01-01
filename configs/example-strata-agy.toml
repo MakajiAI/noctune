@@ -1,8 +1,7 @@
 # Strata (github.com/Niko1221/Strata) with Qwen4-35B-A3B, and an AI head: Gemini through the agy command (Antigravity).
 # It uses your agy plan's quota, about one or two short calls per trial. No API key is used.
-# Copy it to configs/local/ and replace every "REPLACE-ME ..." value with your own path.
-# Run from the repository root:  set PYTHONPATH=src  then  python -m noctune run --config ... --out ...
-# (or install it once with  pip install -e . )
+# Copy it to configs/my.toml, next to this file, and replace every "REPLACE-ME ..." value with your own path.
+# Then start a night with:  noctune night --config configs/my.toml --home runs/nights
 # (Angle brackets are avoided on purpose: cmd.exe reads < and > as redirection.)
 # Tested only on: RTX 4070 Ti 12GB + 64GB DDR4 + Windows 11.
 seed = 1
@@ -91,6 +90,5 @@ trial_timeout_min = 20
 ready_timeout_min = 10
 
 [quality]
-# Paths are relative to THIS file. After copying it to configs/local/, use
-# "../../questions/mitsumori-hard32.json" instead.
+# The path is relative to THIS file.
 questions = "../questions/mitsumori-hard32.json"
