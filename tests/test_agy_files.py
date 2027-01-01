@@ -5,8 +5,8 @@ import subprocess
 
 import pytest
 
-from yonabe_tune.config import load_config
-from yonabe_tune.space import all_points, build_space
+from noctune.config import load_config
+from noctune.space import all_points, build_space
 
 from conftest import ROOT
 

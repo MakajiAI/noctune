@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from yonabe_tune.config import ConfigError, load_config
-from yonabe_tune.engines import make_engine
-from yonabe_tune.engines.strata import StrataEngine
+from noctune.config import ConfigError, load_config
+from noctune.engines import make_engine
+from noctune.engines.strata import StrataEngine
 
 from conftest import NO_SUCH_PROCESS, fake_strata_cmd, free_port
 

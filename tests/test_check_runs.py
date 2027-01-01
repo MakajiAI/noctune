@@ -3,10 +3,10 @@ import dataclasses
 
 import pytest
 
-from yonabe_tune.heads import RandomHead
-from yonabe_tune.ledger import Ledger
-from yonabe_tune.report import summary_from_records, write_report
-from yonabe_tune.runner import _night, run
+from noctune.heads import RandomHead
+from noctune.ledger import Ledger
+from noctune.report import summary_from_records, write_report
+from noctune.runner import _night, run
 
 from test_minors_9_11 import Sim, table
 from test_runner import FINE, write_cfg

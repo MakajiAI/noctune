@@ -1,8 +1,8 @@
-# yonabe-tune
+# noctune
 
 [日本語](README.ja.md)
 
-*Yonabe* (夜なべ) is Japanese for working through the night.
+*Nocturne* + *tune*: it tunes while you sleep.
 
 Finds faster settings for a local LLM engine while you sleep, and checks that the answers stay right.
 
@@ -41,7 +41,7 @@ on yours. Desktop programs were closed; with them open, a small reserve may turn
 **Strata has a good tuner of its own** (`strata tune auto`). It measures candidates in turns with your settings, keeps only
 gains above the noise, and takes about 20 minutes. Try it first. The difference, as read in the source of bundle 0.1.96:
 
-| | Strata's tuner | yonabe-tune |
+| | Strata's tuner | noctune |
 |---|---|---|
 | Settings it picks by itself | only those that leave the answers identical | also some that may change the answers |
 | How it protects the answers | leaves such settings out unless you allow them | asks 32 questions and compares with your settings |
@@ -75,10 +75,11 @@ Needs Python 3.11 or newer.
 
 ```
 pip install -e .
-python -m yonabe_tune run --config configs/example-fake.toml --out runs/demo
+noctune run --config configs/example-fake.toml --out runs/demo
 ```
 
-This uses a built-in fake engine. Read `runs/demo/report.md` afterwards.
+This uses a built-in fake engine. Read `runs/demo/report.md` afterwards. If the `noctune` command is not found, write
+`python -m noctune` instead.
 
 ## Use it with Strata
 
@@ -91,7 +92,7 @@ This uses a built-in fake engine. Read `runs/demo/report.md` afterwards.
 4. Start a night:
 
 ```
-python -m yonabe_tune night --config configs/local/my.toml --home runs/nights
+noctune night --config configs/local/my.toml --home runs/nights
 ```
 
 Add `--when-idle` to wait until nothing has used the GPU for 10 minutes. The same command again starts the next night, or

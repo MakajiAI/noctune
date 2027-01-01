@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from yonabe_tune.config import ConfigError
-from yonabe_tune.quality import (QuestionResult, build_messages, load_questions,
+from noctune.config import ConfigError
+from noctune.quality import (QuestionResult, build_messages, load_questions,
                               parse_verdict, summarize)
 
 ROOT = Path(__file__).resolve().parents[1]

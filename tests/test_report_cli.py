@@ -1,11 +1,11 @@
 import json
 from pathlib import Path
 
-from yonabe_tune import text
-from yonabe_tune.cli import main
-from yonabe_tune.config import load_config
-from yonabe_tune.engines import make_engine
-from yonabe_tune.report import summary_from_records, write_best, write_report
+from noctune import text
+from noctune.cli import main
+from noctune.config import load_config
+from noctune.engines import make_engine
+from noctune.report import summary_from_records, write_best, write_report
 
 ROOT = Path(__file__).resolve().parents[1]
 

@@ -7,15 +7,15 @@ from pathlib import Path
 
 import pytest
 
-import yonabe_tune.engines.strata as strata_mod
-from yonabe_tune.config import load_config
-from yonabe_tune.confirm import judge_rows
-from yonabe_tune.engines.strata import StrataEngine
-from yonabe_tune.heads import RandomHead
-from yonabe_tune.ledger import Ledger
-from yonabe_tune.report import summary_from_records
-from yonabe_tune.runner import EXIT_SETUP_CHANGED, avg_trial_s, reusable_confirm
-from yonabe_tune.space import build_space, key
+import noctune.engines.strata as strata_mod
+from noctune.config import load_config
+from noctune.confirm import judge_rows
+from noctune.engines.strata import StrataEngine
+from noctune.heads import RandomHead
+from noctune.ledger import Ledger
+from noctune.report import summary_from_records
+from noctune.runner import EXIT_SETUP_CHANGED, avg_trial_s, reusable_confirm
+from noctune.space import build_space, key
 
 from conftest import NO_SUCH_PROCESS, fake_strata_cmd, free_port
 from test_runner import go, write_cfg

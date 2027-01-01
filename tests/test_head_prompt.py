@@ -3,8 +3,8 @@ import json
 
 import pytest
 
-from yonabe_tune.heads.prompt import MAX_PROMPT_CHARS, build_prompt, parse_reply
-from yonabe_tune.space import build_space
+from noctune.heads.prompt import MAX_PROMPT_CHARS, build_prompt, parse_reply
+from noctune.space import build_space
 
 SPACE = build_space({"threads": {"kind": "int", "low": 4, "high": 8, "step": 2, "help": "CPU worker threads"},
                      "kv": {"kind": "choice", "values": ["int8", "q4_0"], "help": "memory format"},

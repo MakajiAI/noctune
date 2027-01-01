@@ -1,10 +1,10 @@
 """The PC itself can become faster or slower during the night: trials are judged against the baseline of their own time."""
 import pytest
 
-from yonabe_tune.confirm import pick_best
-from yonabe_tune.ledger import tried_keys
-from yonabe_tune.pace import candidates_since_check, percents, shifts, unnoticed, unsure
-from yonabe_tune.space import key
+from noctune.confirm import pick_best
+from noctune.ledger import tried_keys
+from noctune.pace import candidates_since_check, percents, shifts, unnoticed, unsure
+from noctune.space import key
 
 
 def r(phase, tps, speed=1, status="ok", correct=4, **more):

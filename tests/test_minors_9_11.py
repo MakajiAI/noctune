@@ -6,15 +6,15 @@ from pathlib import Path
 
 import pytest
 
-from yonabe_tune import cli, client, text
-from yonabe_tune.config import load_config
-from yonabe_tune.confirm import candidate_id
-from yonabe_tune.engines.strata import StrataEngine
-from yonabe_tune.heads import RandomHead
-from yonabe_tune.ledger import Ledger
-from yonabe_tune.quality import QuestionResult
-from yonabe_tune.report import STOP_VERDICTS, summary_from_records
-from yonabe_tune.runner import run
+from noctune import cli, client, text
+from noctune.config import load_config
+from noctune.confirm import candidate_id
+from noctune.engines.strata import StrataEngine
+from noctune.heads import RandomHead
+from noctune.ledger import Ledger
+from noctune.quality import QuestionResult
+from noctune.report import STOP_VERDICTS, summary_from_records
+from noctune.runner import run
 
 from test_runner import FINE, write_cfg
 
@@ -125,7 +125,7 @@ def test_log_name_is_safe_for_windows(tmp_path, monkeypatch):
 
 def test_screen_text_lives_in_text_py():
     for name in ("cli.py", "report.py", "runner.py"):
-        tree = ast.parse((ROOT / "src" / "yonabe_tune" / name).read_text(encoding="utf-8"))
+        tree = ast.parse((ROOT / "src" / "noctune" / name).read_text(encoding="utf-8"))
         strings = [n.value for n in ast.walk(tree) if isinstance(n, ast.Constant) and isinstance(n.value, str)]
         assert [s for s in strings if any(ord(c) > 0x2E7F for c in s)] == [], name
 

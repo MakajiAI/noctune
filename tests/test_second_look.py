@@ -1,14 +1,14 @@
 """Settings measured a second time on the same night, and numbers that must agree everywhere."""
 import pytest
 
-from yonabe_tune import text
-from yonabe_tune.carry import Night
-from yonabe_tune.compare import progress, run_result
-from yonabe_tune.confirm import pick_best, verdict_without_confirm
-from yonabe_tune.heads.prompt import build_notes_prompt, build_prompt, past_text
-from yonabe_tune.ledger import closed_keys, tried_keys
-from yonabe_tune.report import summary_from_records, write_report
-from yonabe_tune.space import build_space, key
+from noctune import text
+from noctune.carry import Night
+from noctune.compare import progress, run_result
+from noctune.confirm import pick_best, verdict_without_confirm
+from noctune.heads.prompt import build_notes_prompt, build_prompt, past_text
+from noctune.ledger import closed_keys, tried_keys
+from noctune.report import summary_from_records, write_report
+from noctune.space import build_space, key
 
 SPACE = build_space({"speed": {"kind": "int", "low": 1, "high": 9}}, {})
 

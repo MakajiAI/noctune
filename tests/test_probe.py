@@ -2,8 +2,8 @@ import dataclasses
 import threading
 import time
 
-from yonabe_tune.config import MachineCfg
-from yonabe_tune.probe import Watchdog, off_conditions, snapshot
+from noctune.config import MachineCfg
+from noctune.probe import Watchdog, off_conditions, snapshot
 
 M = MachineCfg(gpu_reserve_mib=4608, ram_min_free_gib=4.0, gpu_temp_max_c=87,
                watch_apps=["chrome.exe"], wait_for_quiet_min=0)
@@ -74,7 +74,7 @@ def test_watchdog_quiet_when_fine():
     w.stop()
     assert w.tripped is None
     assert calls == []
-    assert not any(t.name == "yonabe-tune-watchdog" for t in threading.enumerate())
+    assert not any(t.name == "noctune-watchdog" for t in threading.enumerate())
 
 
 def test_a_busy_gpu_is_a_reason_only_when_a_limit_is_set():

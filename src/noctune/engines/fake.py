@@ -8,7 +8,7 @@ import sys
 import threading
 from pathlib import Path
 
-import yonabe_tune
+import noctune
 
 from ..client import list_model
 from ..config import EngineCfg
@@ -37,11 +37,11 @@ class FakeEngine:
         broken_port = overrides.pop("break_port", None) or self.cfg.options.get("break_port")
         port = self.cfg.port + 1 if broken_port else self.cfg.port
         settings = {**settings, **overrides}
-        env = {**os.environ, "PYTHONPATH": str(Path(yonabe_tune.__file__).resolve().parents[1])}
+        env = {**os.environ, "PYTHONPATH": str(Path(noctune.__file__).resolve().parents[1])}
         log_path.parent.mkdir(parents=True, exist_ok=True)
         self._log = open(log_path, "ab")
         self._proc = subprocess.Popen(
-            [sys.executable, "-m", "yonabe_tune.fake_server", "--port", str(port),
+            [sys.executable, "-m", "noctune.fake_server", "--port", str(port),
              "--settings", json.dumps(settings), "--questions", str(self.questions)],
             stdout=self._log, stderr=subprocess.STDOUT, env=env)
 

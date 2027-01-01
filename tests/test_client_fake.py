@@ -1,5 +1,5 @@
-from yonabe_tune.client import list_model, run_quality
-from yonabe_tune.quality import load_questions, summarize
+from noctune.client import list_model, run_quality
+from noctune.quality import load_questions, summarize
 
 from conftest import FIXTURE_QUESTIONS, free_port
 

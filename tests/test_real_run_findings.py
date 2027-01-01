@@ -1,9 +1,9 @@
 """Gaps found by the first run on a real engine (2026-12-19)."""
 import pytest
 
-from yonabe_tune import text
-from yonabe_tune.ledger import Ledger
-from yonabe_tune.report import summary_from_records, write_report
+from noctune import text
+from noctune.ledger import Ledger
+from noctune.report import summary_from_records, write_report
 
 from conftest import fake_strata_cmd, free_port
 from test_fixes_5_8 import strata_engine

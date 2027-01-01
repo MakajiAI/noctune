@@ -1,11 +1,11 @@
 """The report, the comparison and the AI see one GPU memory budget at a time, and say which."""
 import json
 
-from yonabe_tune import text
-from yonabe_tune.compare import compare_text
-from yonabe_tune.heads.prompt import build_prompt
-from yonabe_tune.ledger import Ledger
-from yonabe_tune.report import summary_from_records, write_report
+from noctune import text
+from noctune.compare import compare_text
+from noctune.heads.prompt import build_prompt
+from noctune.ledger import Ledger
+from noctune.report import summary_from_records, write_report
 
 from test_report_cli import records_no_difference
 

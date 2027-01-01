@@ -1,8 +1,8 @@
-# yonabe-tune
+# noctune
 
 [English](README.md)
 
-「夜なべ」して設定を探すので、この名前にしました。
+読みは「ノクチューン」。夜想曲（Nocturne）と調整（Tune）を合わせた名前で、寝ている間に設定を探します。
 
 寝ている間に、ローカル LLM のエンジンの速い設定を探します。答えの正しさが落ちていないかも確かめます。
 
@@ -40,7 +40,7 @@ RTX 4070 Ti（12GB）、メモリ 64GB（DDR4）、Windows 11、Strata（エン�
 **Strata には、よくできた調整機能（`strata tune auto`）が入っています。** 今の設定と候補を交互に測り、誤差より大きい差だけを採り、
 約20分で終わります。まずはそちらを試してください。違いは次のとおりです（端末用の部品 0.1.96 のソースを読んで確かめました）。
 
-| | Strata の調整 | yonabe-tune |
+| | Strata の調整 | noctune |
 |---|---|---|
 | 自動で選ぶ設定 | 答えが変わらないものだけ | 答えが変わりうるものも一部試す |
 | 答えの守り方 | 変わりうる設定は、許可されない限り使わない | 32問を解かせ、今の設定と比べる |
@@ -74,10 +74,11 @@ Python 3.11 以上が必要です。
 
 ```
 pip install -e .
-python -m yonabe_tune run --config configs/example-fake.toml --out runs/demo
+noctune run --config configs/example-fake.toml --out runs/demo
 ```
 
-中に入っている「にせのエンジン」で動きます。終わったら `runs/demo/report.md` を読んでください。
+中に入っている「にせのエンジン」で動きます。終わったら `runs/demo/report.md` を読んでください。`noctune` という命令が
+見つからないときは、代わりに `python -m noctune` と書きます。
 
 ## Strata で使う
 
@@ -89,7 +90,7 @@ python -m yonabe_tune run --config configs/example-fake.toml --out runs/demo
 4. 一晩分を始めます。
 
 ```
-python -m yonabe_tune night --config configs/local/my.toml --home runs/nights
+noctune night --config configs/local/my.toml --home runs/nights
 ```
 
 `--when-idle` を付けると、GPU が10分間使われなくなるまで待ってから始めます。同じ命令をもう一度実行すると、次の晩が始まります。

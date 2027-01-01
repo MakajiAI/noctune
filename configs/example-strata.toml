@@ -1,6 +1,6 @@
 # Example config for Strata (github.com/Niko1221/Strata) with Qwen4-35B-A3B.
 # Copy it to configs/local/ and replace every "REPLACE-ME ..." value with your own path.
-# Run from the repository root:  set PYTHONPATH=src  then  python -m yonabe_tune run --config ... --out ...
+# Run from the repository root:  set PYTHONPATH=src  then  python -m noctune run --config ... --out ...
 # (or install it once with  pip install -e . )
 # (Angle brackets are avoided on purpose: cmd.exe reads < and > as redirection.)
 # Tested only on: RTX 4070 Ti 12GB + 64GB DDR4 + Windows 11.

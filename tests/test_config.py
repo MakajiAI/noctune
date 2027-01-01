@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from yonabe_tune.config import ConfigError, load_config
+from noctune.config import ConfigError, load_config
 
 ROOT = Path(__file__).resolve().parents[1]
 

@@ -1,4 +1,4 @@
-from yonabe_tune.ledger import Ledger
+from noctune.ledger import Ledger
 
 
 def rec(n, phase="search", key=None):

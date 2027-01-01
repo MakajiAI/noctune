@@ -6,12 +6,12 @@ from pathlib import Path
 
 import pytest
 
-from yonabe_tune import cli, text
-from yonabe_tune.config import HeadCfg
-from yonabe_tune.engines import make_engine
-from yonabe_tune.heads import make_head
-from yonabe_tune.ledger import Ledger
-from yonabe_tune.runner import run
+from noctune import cli, text
+from noctune.config import HeadCfg
+from noctune.engines import make_engine
+from noctune.heads import make_head
+from noctune.ledger import Ledger
+from noctune.runner import run
 
 from test_runner import snap, write_cfg
 

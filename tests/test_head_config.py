@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from yonabe_tune.config import ConfigError, load_config
-from yonabe_tune.runner import setup_fingerprint
-from yonabe_tune.space import build_space
+from noctune.config import ConfigError, load_config
+from noctune.runner import setup_fingerprint
+from noctune.space import build_space
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = (ROOT / "configs" / "example-fake.toml").read_text(encoding="utf-8").replace(

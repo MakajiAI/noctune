@@ -4,11 +4,11 @@ import json
 
 import pytest
 
-from yonabe_tune import carry, client, room, text
-from yonabe_tune.carry import load
-from yonabe_tune.heads import RandomHead
-from yonabe_tune.nights import night
-from yonabe_tune.ledger import Ledger
+from noctune import carry, client, room, text
+from noctune.carry import load
+from noctune.heads import RandomHead
+from noctune.nights import night
+from noctune.ledger import Ledger
 
 from test_minors_9_11 import Sim
 from test_runner import FINE, write_cfg
@@ -202,7 +202,7 @@ def test_a_failed_night_is_not_repeated_for_ever(series):
 
 
 def test_the_command_line_runs_a_night(tmp_path, monkeypatch, capsys):
-    from yonabe_tune import cli
+    from noctune import cli
     sim = Sim(monkeypatch)
     monkeypatch.setattr(cli, "make_engine", lambda cfg: sim)
     write_cfg(tmp_path, max_trials=1)

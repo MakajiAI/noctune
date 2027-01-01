@@ -1,9 +1,9 @@
 """A run must never start a multi-GB download while nobody is watching."""
 import pytest
 
-from yonabe_tune import text
-from yonabe_tune.engines.base import EngineRefused
-from yonabe_tune.engines.strata import StrataEngine
+from noctune import text
+from noctune.engines.base import EngineRefused
+from noctune.engines.strata import StrataEngine
 
 from conftest import fake_strata_cmd
 from test_fixes_5_8 import strata_engine
