@@ -16,15 +16,19 @@ one PC. The screen messages and the reports are in Japanese for now.
 ## What it did on one PC
 
 RTX 4070 Ti (12 GB), 64 GB DDR4, Windows 11, Qwen4-35B-A3B (GSQ-RCO IQ3_XXS) on Strata, engine 0.1.77, with a 9 GB GPU
-memory budget. Two nights in a row on 2026-12-26, 1 h 38 min and 1 h 48 min of measuring:
+memory budget. Nights 1 and 2 ran in a row on 2026-12-26 (1 h 38 min and 1 h 48 min of measuring). Night 3, on 2027-01-02,
+started over from the original settings with the current version of the tuner (about 2 h 20 min):
 
 | Night | Started from | Best candidate | Final check, tok/s | Right answers, all runs | Verdict |
 |---|---|---|---|---|---|
 | 1 | kv `int8`, reserve 960 MiB | kv `k8v4`, reserve 256 MiB | 116.1 → 129.4 (+11.4%) | 96/96 (baseline 192/192) | faster |
 | 2 | the winner of night 1 | kv `q4_0`, reserve 256 MiB, prefill 2048 | 127.8 → 129.4 (+1.3%) | 96/96 (baseline 191/192) | no difference |
+| 3 | the same settings as night 1 | Japanese output head off, reserve 256 MiB | 90.6 → 100.3 (+10.7%) | 127/128 (baseline 190/192) | faster |
 
-Most of the gain came from the smaller GPU memory reserve. That is one PC, one model and two nights: expect other numbers
-on yours. Desktop programs were closed; with them open, a small reserve may turn out slower.
+Most of the gain came from the smaller GPU memory reserve, which lets the engine put more model parts on the GPU. That is
+one PC, one model and three nights: expect other numbers on yours. Few desktop programs were open; with more of them, a
+small reserve may turn out slower. During night 3 another program kept the CPU busy at the lowest priority, so compare its
+numbers only with each other.
 
 ## Why not just try settings by hand
 
@@ -48,7 +52,17 @@ gains above the noise, and takes about 20 minutes. Try it first. The difference,
 | Number format of the conversation memory (`kv`) | never picked automatically | tried |
 | Smaller GPU memory reserve | not among its candidates | tried |
 
-The two have **not been measured against each other yet**, so this says nothing about which one ends up faster.
+They were measured against each other **once**, on 2027-01-02, from the same settings and with the same 9 GB budget:
+
+| | Time | Result |
+|---|---|---|
+| `strata tune auto`, quick mode, small differences allowed | 13 min | kept the settings it started from |
+| noctune (night 3 above) | about 2 h 20 min | found settings that were 10.7% faster |
+
+Read this with care. In its normal quick mode Strata had nothing to try on this PC, so small differences were allowed to give
+it two candidates. The PC was noisy (7.4% between identical runs), so Strata would only have accepted a gain of 14.7% or
+more, and it said that a small gain could be hidden. The gain came mainly from the GPU memory reserve, which Strata's tuner
+does not touch: the 960 MiB is a safety margin, and giving it up is a trade-off, not a free win.
 
 Other projects do parts of this for other engines. From their readmes on 2026-12-26 (none of them was run here):
 
@@ -113,15 +127,15 @@ never changed.
 
 - Tested on Windows 11 with one NVIDIA card only. Linux and other GPUs are untested; without `nvidia-smi` the GPU memory
   budget cannot be kept.
-- The nights above ran on Strata's terminal bundle 0.1.72, control part 0.1.78 and engine 0.1.77. Bundle 0.1.96, which comes
-  with Strata 0.2.44, was only started a few times for one or two questions each, with engine 0.1.77 and with the newer Qwen4
-  engine 0.1.94. The tuner needed no change. No full night was run on either.
+- The nights above ran on Strata's terminal bundle 0.1.72, control part 0.1.78 and engine 0.1.77. Newer ones were
+  only started a few times for one or two questions each: bundle 0.1.96 with engines 0.1.77 and 0.1.94, and bundle and engine
+  0.1.101 from Strata 0.2.49, the newest on 2027-01-02. The tuner needed no change. No full night was run on any of them.
 - If another program takes GPU memory just while the engine starts, few or no model parts may fit on the GPU. The tuner then
   starts the engine again, up to three times, and does not measure the bad start. A program that takes GPU memory later, while
   the questions are answered, is only noticed when the baseline is measured again.
-- Bundle 0.1.96 replaces the model's standard `expert-profile-40x256.bin` with a newer one at the first start, so speeds from
+- Bundle 0.1.96 and later replace the model's standard `expert-profile-40x256.bin` with a newer one at the first start, so speeds from
   before and after that are not comparable. Set `STRATA_QWEN4_STRP_PROFILE=0` before starting to keep the old file.
-- Strata's own tuning (`--tune quick`) was not part of the nights above. You can add it as a competitor in the config.
+- Strata's launch-time tuning (`--tune quick`) was not part of the nights above. You can add it as a competitor in the config.
 - The 32 questions are Japanese sales-tax quotations. They catch broken settings, not every loss of quality.
 
 ## Tests
