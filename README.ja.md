@@ -157,3 +157,6 @@ python -m pytest
 ## ライセンス
 
 [MIT](LICENSE)
+
+noctune を売ったり、有料のサービスに使ったりするときは、[GitHub の Issues](https://github.com/MakajiAI/noctune/issues) でひとこと
+知らせてもらえるとうれしいです。これはお願いで、ライセンス（MIT）の条件ではありません。

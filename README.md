@@ -162,3 +162,6 @@ They use the fake engine and need no GPU. Run one after another they can take mo
 ## License
 
 [MIT](LICENSE)
+
+If you sell noctune or use it in a paid service, I would be glad to hear about it in a
+[GitHub issue](https://github.com/MakajiAI/noctune/issues). This is a request, not a condition of the license.
